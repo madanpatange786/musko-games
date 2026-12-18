@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Snake — Saanp Wala Game | Musko Games</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b2e1d;color:#fff;text-align:center}h1{margin:10px;font-size:22px}#s{font-size:18px;margin:4px}canvas{background:#123f28;border:3px solid #2ecc71;border-radius:10px;max-width:94vw;height:auto;touch-action:none}button{background:#2ecc71;border:0;color:#fff;font-size:17px;padding:10px 26px;border-radius:24px;margin:10px;cursor:pointer}.pad{display:grid;grid-template-columns:60px 60px 60px;gap:6px;justify-content:center;margin:6px}.pad button{padding:14px 0;margin:0;font-size:20px;background:#1a5c38}</style></head><body>
+<h1>🐍 Snake — Saanp Wala Game</h1><div id="s">Score: 0 | Best: 0</div>
+<canvas id="c" width="400" height="400"></canvas><br>
+<button onclick="start()">▶ Khelo / Play</button>
+<div class="pad"><span></span><button ontouchstart="dir(0,-1)" onclick="dir(0,-1)">⬆</button><span></span><button ontouchstart="dir(-1,0)" onclick="dir(-1,0)">⬅</button><button ontouchstart="dir(0,1)" onclick="dir(0,1)">⬇</button><button ontouchstart="dir(1,0)" onclick="dir(1,0)">➡</button></div>
+<p style="opacity:.8">Phone par swipe ya button dabao. Computer par arrow keys.</p>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),N=20,S=20;let sn,fd,dx,dy,nd,sc,best=0,timer=null;
+function draw(){x.fillStyle='#123f28';x.fillRect(0,0,400,400);x.fillStyle='#ff3b30';x.beginPath();x.arc(fd[0]*S+10,fd[1]*S+10,8,0,7);x.fill();
+sn.forEach((p,i)=>{x.fillStyle=i?'#2ecc71':'#a8ffb0';x.beginPath();x.roundRect(p[0]*S+1,p[1]*S+1,S-2,S-2,6);x.fill()});
+document.getElementById('s').textContent='Score: '+sc+' | Best: '+best}
+function food(){do{fd=[Math.random()*N|0,Math.random()*N|0]}while(sn.some(p=>p[0]==fd[0]&&p[1]==fd[1]))}
+function start(){sn=[[10,10],[9,10],[8,10]];dx=1;dy=0;nd=null;sc=0;food();clearInterval(timer);timer=setInterval(step,140);draw()}
+function dir(a,b){if(dx!=-a||dy!=-b)nd=[a,b]}
+function step(){if(nd){[dx,dy]=nd;nd=null}const h=[sn[0][0]+dx,sn[0][1]+dy];
+if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||sn.some(p=>p[0]==h[0]&&p[1]==h[1])){clearInterval(timer);best=Math.max(best,sc);draw();alert('Game Over! Score: '+sc);return}
+sn.unshift(h);if(h[0]==fd[0]&&h[1]==fd[1]){sc+=10;food()}else sn.pop();draw()}
+addEventListener('keydown',e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();dir(k[0],k[1])}});
+let tx,ty;cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+cv.addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-tx,b=e.changedTouches[0].clientY-ty;if(Math.abs(a)>Math.abs(b))dir(Math.sign(a),0);else dir(0,Math.sign(b))});
+sn=[[10,10],[9,10],[8,10]];sc=0;food();draw();
+</script></body></html>

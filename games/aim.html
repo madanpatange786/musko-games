@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Aim Trainer — Nishana Lagao | Musko Games</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0d1b3e;color:#fff;text-align:center}h1{margin:10px;font-size:22px}#s{font-size:18px;margin:4px}#arena{position:relative;width:min(94vw,520px);height:min(70vh,520px);margin:8px auto;background:radial-gradient(circle at 50% 40%,#1d3a7a,#0d1b3e);border:3px solid #4da3ff;border-radius:14px;overflow:hidden;touch-action:manipulation}.tgt{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffd60a 0 18%,#ff3b30 19% 45%,#fff 46% 68%,#ff3b30 69% 100%);cursor:pointer;transform:translate(-50%,-50%);animation:pop .15s}@keyframes pop{from{scale:.4}to{scale:1}}button{background:#ff3b30;border:0;color:#fff;font-size:17px;padding:10px 26px;border-radius:24px;margin:8px;cursor:pointer}</style></head><body>
+<h1>🎯 Aim Trainer — Nishana Lagao</h1><div id="s">Score: 0 | Time: 30s</div>
+<div id="arena"></div>
+<button onclick="start()">▶ Khelo / Play (30 second)</button>
+<p style="opacity:.8">Nishane par jaldi-jaldi tap karo!</p>
+<script>
+const arena=document.getElementById('arena');let sc=0,time=30,timer=null,run=false;
+function upd(){document.getElementById('s').textContent='Score: '+sc+' | Time: '+time+'s'}
+function target(){arena.innerHTML='';if(!run)return;const t=document.createElement('div');t.className='tgt';
+const size=Math.max(44,86-sc);t.style.width=t.style.height=size+'px';
+t.style.left=(12+Math.random()*76)+'%';t.style.top=(12+Math.random()*76)+'%';
+t.onpointerdown=e=>{e.preventDefault();sc++;upd();target()};arena.appendChild(t)}
+function start(){sc=0;time=30;run=true;upd();target();clearInterval(timer);
+timer=setInterval(()=>{time--;upd();if(time<=0){run=false;clearInterval(timer);arena.innerHTML='';alert('⏰ Time khatam! Score: '+sc)}},1000)}
+upd();
+</script></body></html>
