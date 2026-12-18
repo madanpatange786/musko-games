@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musko Games — Free Online Games Khelo | मुफ़्त गेम खेलो</title>
+<meta name="description" content="Musko Games par free online games khelo — Dabba Rush, Patangbaaz Kite Rush 3D, Snake, Memory Match, Fruit Catch, Aim Trainer. Bina download, phone par seedha khelo! Play free browser games, no download.">
+<meta name="keywords" content="free games, online games, browser games, snake game, kite game, patang game, memory game, hindi games, musko games">
+<meta property="og:title" content="Musko Games — Free Online Games">
+<meta property="og:description" content="Bina download free games khelo — phone aur computer dono par!">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0f0f1e;color:#fff;min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#1a1a3e,#2b1055);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+.logo{font-size:26px;font-weight:900;letter-spacing:.5px}
+.logo span{color:#ffd60a}
+.logo small{display:block;font-size:11px;font-weight:600;color:#bdbde0;letter-spacing:1px}
+#search{flex:1;min-width:170px;padding:11px 16px;border-radius:26px;border:2px solid #3d3d7a;background:#16162e;color:#fff;font-size:16px;outline:none}
+#search:focus{border-color:#ffd60a}
+nav{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;background:#1e1e42;color:#dcdcff;border:2px solid #34346a;padding:8px 16px;border-radius:22px;font-size:15px;font-weight:700;cursor:pointer}
+.cat.on{background:#ffd60a;color:#1a1a3e;border-color:#ffd60a}
+.hero{margin:14px 16px 4px;background:linear-gradient(120deg,#ff3b30,#ff9f1a 55%,#ffd60a);border-radius:18px;padding:18px;color:#2b1400}
+.hero h1{font-size:24px;line-height:1.25}
+.hero p{font-weight:600;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;padding:16px}
+.card{background:#1b1b38;border-radius:16px;overflow:hidden;cursor:pointer;border:2px solid #2c2c58;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px) scale(1.02);border-color:#ffd60a}
+.card img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;background:#26264e}
+.card .info{padding:10px 12px 12px}
+.card h3{font-size:16px;line-height:1.3}
+.card p{font-size:13px;color:#bdbde0;margin-top:2px}
+.badge{display:inline-block;background:#2ecc71;color:#06300f;font-size:11px;font-weight:800;padding:2px 8px;border-radius:10px;margin-top:7px}
+.badge.hot{background:#ff3b30;color:#fff}
+.ad{margin:6px 16px;border:2px dashed #3d3d7a;border-radius:14px;padding:20px;text-align:center;color:#8a8ab5;font-size:14px;background:#14142c}
+#noresult{display:none;text-align:center;padding:34px 16px;color:#bdbde0;font-size:17px}
+footer{padding:22px 16px 34px;text-align:center;color:#8a8ab5;font-size:13px;line-height:1.7}
+#overlay{display:none;position:fixed;inset:0;z-index:50;background:#000;flex-direction:column}
+#overlay.open{display:flex}
+.bar{display:flex;align-items:center;gap:10px;background:#1a1a3e;padding:9px 12px}
+.bar b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{background:#2c2c58;color:#fff;border:0;font-size:15px;font-weight:700;padding:9px 15px;border-radius:20px;cursor:pointer}
+.bar .close{background:#ff3b30}
+#frame{flex:1;width:100%;border:0;background:#000}
+@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));padding:20px 28px}nav,.hero,.ad{margin-left:12px;margin-right:12px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎮 MUSKO <span>GAMES</span><small>FREE GAMES • मुफ़्त गेम</small></div>
+  <input id="search" type="search" placeholder="🔍 Game dhundho / Search games..." aria-label="Game search">
+</header>
+
+<nav id="cats">
+  <button class="cat on" data-cat="all">⭐ Sab / All</button>
+  <button class="cat" data-cat="puzzle">🧩 Puzzle</button>
+  <button class="cat" data-cat="action">⚡ Action</button>
+  <button class="cat" data-cat="classic">🕹️ Classic</button>
+  <button class="cat" data-cat="brain">🧠 Dimag / Brain</button>
+</nav>
+
+<section class="hero">
+  <h1>Free Games Khelo — Bina Download! 🎉</h1>
+  <p>Phone aur computer dono par seedha khelo. Play free, no download, no sign-up.</p>
+</section>
+
+<div class="ad">📢 Vigyapan / Advertisement<br><small>(Ad slot — yahan ad aayega)</small></div>
+
+<main class="grid" id="grid"></main>
+<div id="noresult">😢 Koi game nahi mila. Dusra naam likho!</div>
+
+<div class="ad">📢 Vigyapan / Advertisement<br><small>(Ad slot — yahan ad aayega)</small></div>
+
+<footer>
+  🎮 <b>Musko Games</b> — roz naye free games!<br>
+  Dabba Rush • Patangbaaz • Snake • Memory • Fruit Catch • Aim Trainer<br>
+  © Musko Games. Sab games free hain, maza lo! ❤️
+</footer>
+
+<div id="overlay" role="dialog" aria-label="Game">
+  <div class="bar">
+    <b id="otitle">Game</b>
+    <button onclick="fullscreen()">⛶ Full Screen</button>
+    <button class="close" onclick="closeGame()">✕ Band Karo</button>
+  </div>
+  <iframe id="frame" allow="autoplay; fullscreen" allowfullscreen title="Game"></iframe>
+</div>
+
+<script>
+const GAMES=[
+ {title:"Patangbaaz: Kite Rush 3D",hindi:"Patang Udao, Dusro Ki Kato! 🪁",img:"img/patang-land.png",url:"https://madanpatange786.github.io/patangbaaz/",cat:"action",badge:"🔥 HOT",hot:1},
+ {title:"Dabba Rush: Tiffin Sort",hindi:"Tiffin Dabbe Rang Se Lagao 🍱",img:"img/dabba-land.png",url:"https://madanpatange786.github.io/dabba-rush/",cat:"puzzle",badge:"🔥 HOT",hot:1},
+ {title:"Snake",hindi:"Saanp Wala Game 🐍",img:"img/snake.png",url:"games/snake.html",cat:"classic",badge:"⭐ POPULAR"},
+ {title:"Fruit Catch",hindi:"Phal Pakdo, Bomb Se Bacho 🍎",img:"img/fruit.png",url:"games/fruit.html",cat:"action",badge:"NEW"},
+ {title:"Memory Match",hindi:"Jodi Milao, Dimag Lagao 🧠",img:"img/memory.png",url:"games/memory.html",cat:"brain puzzle",badge:"NEW"},
+ {title:"Aim Trainer",hindi:"Nishana Lagao, Speed Badhao 🎯",img:"img/aim.png",url:"games/aim.html",cat:"action brain",badge:"NEW"}
+];
+const grid=document.getElementById('grid');
+function render(list){
+ grid.innerHTML=list.map((g,i)=>`<article class="card" onclick="play(${GAMES.indexOf(g)})" tabindex="0" aria-label="${g.title}">
+  <img src="${g.img}" alt="${g.title}" loading="lazy">
+  <div class="info"><h3>${g.title}</h3><p>${g.hindi}</p><span class="badge${g.hot?' hot':''}">${g.badge}</span></div></article>`).join('');
+ document.getElementById('noresult').style.display=list.length?'none':'block';
+}
+render(GAMES);
+let cat='all';
+function filter(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ render(GAMES.filter(g=>(cat=='all'||g.cat.split(' ').includes(cat))&&(!q||(g.title+' '+g.hindi).toLowerCase().includes(q))));
+}
+document.getElementById('search').addEventListener('input',filter);
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.cat').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;filter();
+});
+const overlay=document.getElementById('overlay'),frame=document.getElementById('frame');
+function play(i){const g=GAMES[i];document.getElementById('otitle').textContent='🎮 '+g.title;frame.src=g.url;overlay.classList.add('open');document.body.style.overflow='hidden'}
+function closeGame(){overlay.classList.remove('open');frame.src='about:blank';document.body.style.overflow=''}
+function fullscreen(){if(overlay.requestFullscreen)overlay.requestFullscreen().catch(()=>{})}
+addEventListener('keydown',e=>{if(e.key=='Escape')closeGame()});
+</script>
+</body>
+</html>
